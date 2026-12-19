@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Muhammad Umar &amp; Jaweria — Engagement Invitation</title>
+    <meta name="description" content="You are invited to the engagement ceremony of Muhammad Umar with Jaweria on Tuesday, 9 March 2027 at 1:00 PM at home in Sultanpur, InshaAllah. Enter the secret code to open the invitation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;600;700;800&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --pink-bg: #fff0f6;
+        --pink-mid: #ffb3cd;
+        --pink: #f06292;
+        --pink-deep: #d6336c;
+        --pink-dark: #a61e4d;
+        --plum: #6d2140;
+        --plum-dim: rgba(109, 33, 64, .72);
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100svh;
+        background:
+          radial-gradient(90% 60% at 15% 0%, #ffe3ef 0%, transparent 60%),
+          radial-gradient(90% 60% at 90% 100%, #ffd6e8 0%, transparent 55%),
+          linear-gradient(170deg, #fff5f9 0%, var(--pink-bg) 55%, #ffe4ef 100%);
+        font-family: "Quicksand", system-ui, sans-serif;
+        color: var(--plum);
+        padding: 12px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; flex-direction: column; align-items: center;
+      }
+      #hearts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+      .card {
+        position: relative;
+        width: min(620px, 100%);
+        min-height: min(94svh, 920px);
+        border-radius: 30px;
+        overflow: hidden;
+        background:
+          radial-gradient(70% 45% at 85% 6%, rgba(255,179,205,.5) 0%, transparent 70%),
+          radial-gradient(60% 40% at 8% 96%, rgba(255,179,205,.45) 0%, transparent 70%),
+          linear-gradient(175deg, #fff8fb 0%, #fff0f6 60%, #ffe6f0 100%);
+        box-shadow: 0 26px 70px rgba(214, 51, 108, .22), 0 0 0 2px rgba(240, 98, 146, .35), inset 0 0 0 6px rgba(255,255,255,.65);
+        display: flex;
+      }
+      .screen { display: none; flex: 1; }
+      .screen.active { display: flex; animation: screenIn .55s ease both; }
+      @keyframes screenIn { from { opacity: 0; transform: translateY(16px) scale(.99); } to { opacity: 1; transform: none; } }
+      .inner {
+        position: relative; z-index: 2; flex: 1; width: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center;
+        padding: clamp(34px, 6svh, 56px) clamp(20px, 6vw, 56px) clamp(30px, 5svh, 48px);
+      }
+      .bow-corner { position: absolute; z-index: 1; pointer-events: none; }
+      .bow-tr { top: 10px; right: 12px; width: clamp(84px, 22vw, 128px); transform: rotate(8deg); }
+      .bow-bl { bottom: 12px; left: 10px; width: clamp(64px, 17vw, 96px); transform: rotate(-14deg) scaleX(-1); opacity: .8; }
+      .mini-hearts { position: absolute; z-index: 1; pointer-events: none; color: var(--pink-mid); }
+      .mh1 { top: 22px; left: 24px; font-size: 1rem; letter-spacing: .5em; }
+      .mh2 { bottom: 26px; right: 26px; font-size: .9rem; letter-spacing: .45em; }
+
+      .heart-frames { display: flex; justify-content: center; align-items: flex-start; margin-bottom: 6px; }
+      .heart-frame {
+        position: relative; z-index: 2; width: clamp(130px, 37vw, 188px); aspect-ratio: 1 / .96;
+        filter: drop-shadow(0 12px 22px rgba(214,51,108,.22));
+      }
+      .heart-frame + .heart-frame { z-index: 1; margin-left: clamp(-20px, -5vw, -14px); margin-top: 14px; }
+      .heart-frame svg { width: 100%; height: 100%; display: block; }
+      .heart-name {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 12% 13% 24%;
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(1.22rem, 5.4vw, 1.8rem); line-height: 1.15; color: var(--pink-dark);
+      }
+      .heart-name small {
+        font-family: "Quicksand", sans-serif; font-weight: 700;
+        font-size: .58rem; letter-spacing: .26em; text-indent: .26em;
+        text-transform: uppercase; color: var(--pink); margin-bottom: 2px;
+      }
+
+      .gate-title {
+        margin: 0;
+        font-family: "Great Vibes", cursive; font-weight: 400;
+        font-size: clamp(2.05rem, 9.4vw, 3.15rem); line-height: 1.15; color: var(--pink-deep);
+        display: flex; align-items: center; gap: .18em; flex-wrap: wrap; justify-content: center;
+      }
+      .gate-title .title-heart {
+        width: .62em; height: .62em; flex: none;
+        animation: heartbeat 1.6s ease-in-out infinite;
+        filter: drop-shadow(0 4px 8px rgba(214,51,108,.4));
+      }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); } 18% { transform: scale(1.18); }
+        36% { transform: scale(1.02); } 52% { transform: scale(1.12); }
+      }
+      .gate-sub {
+        margin: 2px 0 0;
+        font-size: clamp(.95rem, 4vw, 1.05rem); font-weight: 600;
+        color: var(--plum-dim); line-height: 1.55; max-width: 34ch;
+      }
+      #gateScreen .inner { padding-top: clamp(26px, 4.5svh, 44px); padding-bottom: clamp(24px, 4svh, 40px); }
+      .pin-row { margin-top: 16px; display: flex; gap: clamp(10px, 3.4vw, 16px); }
+      .pin-row.shake { animation: shake .45s ease; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); }
+        40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
+      }
+      .pin-box {
+        width: clamp(58px, 16.5vw, 72px); height: clamp(50px, 14vw, 60px);
+        display: grid; place-items: center;
+        background: rgba(255,255,255,.92);
+        border: 2px solid rgba(240,98,146,.45); border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(214,51,108,.13), inset 0 -3px 0 rgba(255,179,205,.5);
+        transition: border-color .2s ease, transform .2s ease, background .2s ease;
+      }
+      .pin-box svg { width: 26px; height: 26px; }
+      .pin-box .heart-outline { fill: #ffd0e0; transition: fill .2s ease; }
+      .pin-box.filled { border-color: var(--pink-deep); background: #fff5f9; transform: translateY(-3px) scale(1.05); }
+      .pin-box.filled .heart-outline { fill: var(--pink-deep); }
+      .pin-box.next { border-color: var(--pink); box-shadow: 0 8px 20px rgba(214,51,108,.16), 0 0 0 4px rgba(255,179,205,.4); }
+      .gate-error {
+        margin-top: 8px; min-height: 1.35em;
+        font-size: .95rem; font-weight: 700; color: #c92a4b;
+        opacity: 0; transition: opacity .3s ease;
+      }
+      .gate-error.show { opacity: 1; }
+      .keypad {
+        margin-top: 4px; display: grid;
+        grid-template-columns: repeat(3, clamp(74px, 22vw, 96px));
+        gap: clamp(8px, 2.5vw, 12px);
+      }
+      .key {
+        border: 2px solid rgba(240,98,146,.28);
+        background: rgba(255,255,255,.94); color: var(--plum);
+        font-family: "Baloo 2", sans-serif; font-size: 1.45rem; font-weight: 700;
+        height: clamp(52px, 14vw, 60px); border-radius: 18px; cursor: pointer;
+        box-shadow: 0 6px 16px rgba(214,51,108,.12), inset 0 -3px 0 rgba(255,179,205,.55);
+        transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+        display: grid; place-items: center;
+        touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      }
+      .key:hover { background: #fff0f6; }
+      .key:active { transform: scale(.93); box-shadow: 0 2px 8px rgba(214,51,108,.16); }
+      .key svg { width: 26px; height: 26px; }
+      .key-heart {
+        background: linear-gradient(160deg, #ff8fab, var(--pink-deep));
+        border-color: rgba(166,30,77,.35); color: #fff;
+        box-shadow: 0 10px 24px rgba(214,51,108,.4), inset 0 -3px 0 rgba(166,30,77,.45);
+      }
+      .key-heart:hover { background: linear-gradient(160deg, #ffa4bc, #e0447c); }
+      .key-heart svg { width: 28px; height: 28px; }
+      .gate-hint { margin: 14px 0 0; font-size: .88rem; font-weight: 600; color: var(--plum-dim); max-width: 34ch; line-height: 1.6; }
+
+      .unlocked-title {
+        margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: clamp(2.4rem, 11vw, 3.7rem); line-height: 1.08;
+        color: var(--pink-deep); text-shadow: 0 3px 0 #ffd0e0;
+      }
+      .unlocked-sub { margin: 8px 0 0; font-size: clamp(1rem, 4.4vw, 1.2rem); font-weight: 700; color: var(--plum-dim); }
+      .gifts {
+        margin-top: clamp(26px, 5svh, 44px);
+        display: flex; justify-content: center; align-items: flex-start;
+        gap: clamp(8px, 3vw, 26px); width: 100%;
+      }
+      .gift-btn {
+        border: 0; background: none; cursor: pointer; font-family: inherit;
+        padding: 6px 2px 2px; flex: 1; max-width: 168px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        touch-action: manipulation;
+      }
+      .gift-btn svg {
+        width: 100%; max-width: 148px; height: auto; display: block;
+        filter: drop-shadow(0 14px 18px rgba(109,33,64,.2));
+        animation: giftBob 2.6s ease-in-out infinite;
+        transition: transform .18s ease;
+      }
+      .gift-btn:nth-child(2) svg { animation-delay: .45s; }
+      .gift-btn:nth-child(3) svg { animation-delay: .9s; }
+      @keyframes giftBob {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-9px) rotate(1.2deg); }
+      }
+      .gift-btn:hover svg, .gift-btn:focus-visible svg { transform: scale(1.07) rotate(-2deg); animation-play-state: paused; }
+      .gift-btn:active svg { transform: scale(.94); }
+      .gift-label {
+        background: rgba(255,255,255,.92); border: 2px solid rgba(240,98,146,.4);
+        color: var(--pink-dark); font-weight: 700; font-size: clamp(.82rem, 3.6vw, .98rem);
+        padding: 7px 16px; border-radius: 999px;
+        box-shadow: 0 6px 14px rgba(214,51,108,.14); white-space: nowrap;
+      }
+      .gifts-hint { margin: clamp(22px, 4.5svh, 36px) 0 0; font-size: .95rem; font-weight: 600; color: var(--plum-dim); line-height: 1.6; max-width: 36ch; }
+
+      .page-title {
+        margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: clamp(2rem, 9.5vw, 3.1rem); line-height: 1.12;
+        color: var(--pink-deep); text-shadow: 0 3px 0 #ffd0e0;
+      }
+      .nav-row { margin-top: clamp(20px, 4svh, 32px); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .nav-btn {
+        border: 2px solid rgba(240,98,146,.5); background: rgba(255,255,255,.92);
+        color: var(--pink-dark); font-family: inherit; font-size: 1rem; font-weight: 700;
+        padding: 12px 26px; min-height: 50px; border-radius: 999px; cursor: pointer;
+        box-shadow: 0 8px 18px rgba(214,51,108,.15);
+        transition: transform .15s ease, background .2s ease; touch-action: manipulation;
+      }
+      .nav-btn:hover { background: #ffeef5; }
+      .nav-btn:active { transform: scale(.96); }
+      .nav-btn.primary {
+        background: linear-gradient(160deg, #ff8fab, var(--pink-deep));
+        border-color: rgba(166,30,77,.35); color: #fff;
+        box-shadow: 0 12px 26px rgba(214,51,108,.38);
+      }
+      .reveal { opacity: 0; transform: translateY(14px); }
+      .screen.active .reveal { animation: rise .8s ease forwards; }
+      .d1 { animation-delay: .08s !important; } .d2 { animation-delay: .26s !important; }
+      .d3 { animation-delay: .46s !important; } .d4 { animation-delay: .66s !important; }
+      .d5 { animation-delay: .86s !important; } .d6 { animation-delay: 1.04s !important; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+
+      .bismillah { font-family: "Amiri", serif; font-size: clamp(1.35rem, 5.8vw, 1.95rem); color: var(--pink-dark); line-height: 1.9; }
+      .salaam {
+        margin-top: 2px; font-size: .72rem; font-weight: 700;
+        letter-spacing: .2em; text-indent: .2em; text-transform: uppercase;
+        color: var(--plum-dim); white-space: nowrap;
+      }
+      .you-invited { margin-top: 14px; font-family: "Great Vibes", cursive; font-size: clamp(2.7rem, 12vw, 4rem); line-height: 1.12; color: var(--pink-deep); }
+      .to-the { font-family: "Great Vibes", cursive; font-size: clamp(1.5rem, 6vw, 2rem); color: var(--plum-dim); line-height: 1.2; }
+      .event {
+        margin-top: 4px; display: flex; align-items: center; gap: 12px; color: var(--pink-dark);
+        font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: clamp(.98rem, 4.6vw, 1.5rem);
+        letter-spacing: .07em; text-indent: .07em; text-transform: uppercase; white-space: nowrap;
+      }
+      .event::before, .event::after { content: "♥"; font-size: .8em; color: var(--pink); }
+      .event-urdu { font-family: "Amiri", serif; font-size: 1.3rem; color: var(--pink-dark); line-height: 1.9; }
+      .names { margin-top: 8px; }
+      .name { font-family: "Great Vibes", cursive; font-size: clamp(2.3rem, 10.2vw, 3.9rem); line-height: 1.18; color: var(--plum); white-space: nowrap; }
+      .with { font-family: "Great Vibes", cursive; font-size: clamp(1.5rem, 6vw, 2.1rem); color: var(--pink-deep); line-height: 1.15; }
+      #invitationScreen .inner { padding-top: clamp(26px, 4.5svh, 44px); padding-bottom: clamp(26px, 4.5svh, 44px); }
+      .rings { width: clamp(84px, 23vw, 116px); margin-top: 6px; filter: drop-shadow(0 8px 14px rgba(214,51,108,.2)); }
+      .when-urdu { margin-top: 10px; font-family: "Amiri", serif; font-size: clamp(1.25rem, 5.6vw, 1.85rem); color: var(--pink-dark); line-height: 2; }
+      .when { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(1.15rem, 5.4vw, 1.6rem); letter-spacing: .06em; text-transform: uppercase; color: var(--pink-deep); }
+      .details {
+        margin-top: 16px; display: flex; flex-direction: column; gap: 8px;
+        padding: 16px 26px; background: rgba(255,255,255,.78);
+        border: 2px dashed rgba(240,98,146,.55); border-radius: 22px;
+        box-shadow: 0 10px 24px rgba(214,51,108,.12);
+      }
+      .detail { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; font-size: clamp(1rem, 4.4vw, 1.15rem); font-weight: 700; color: var(--plum); }
+      .detail .d-label { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-indent: .22em; text-transform: uppercase; color: var(--pink-deep); }
+      .welcome { margin: 16px 0 0; font-size: clamp(.96rem, 4.2vw, 1.06rem); font-weight: 600; line-height: 1.65; color: var(--plum-dim); max-width: 38ch; }
+      .hosts { margin-top: 16px; }
+      .hosts-label { font-size: .72rem; font-weight: 700; letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: var(--pink-deep); }
+      .hosts-names { margin-top: 4px; font-family: "Great Vibes", cursive; font-size: clamp(1.9rem, 8.4vw, 2.7rem); line-height: 1.25; color: var(--pink-dark); }
+
+      .tulip-wrap { position: relative; width: 100%; margin-top: 10px; }
+      .bouquet {
+        width: min(300px, 72vw); height: auto; display: block; margin: 0 auto;
+        filter: drop-shadow(0 18px 24px rgba(109,33,64,.2));
+        animation: giftBob 3.4s ease-in-out infinite;
+      }
+      .bubbles { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 480px; }
+      .bubble {
+        position: relative; background: rgba(255,255,255,.94);
+        border: 2px solid rgba(240,98,146,.35); border-radius: 18px;
+        padding: 10px 16px;
+        font-family: "Great Vibes", cursive; font-size: clamp(1.3rem, 5.6vw, 1.6rem); line-height: 1.25;
+        color: var(--pink-dark); box-shadow: 0 8px 18px rgba(214,51,108,.13);
+      }
+      .bubble::after {
+        content: ""; position: absolute; left: 26px; bottom: -9px; width: 14px; height: 14px;
+        background: inherit;
+        border-right: 2px solid rgba(240,98,146,.35); border-bottom: 2px solid rgba(240,98,146,.35);
+        transform: rotate(45deg); border-bottom-right-radius: 4px;
+      }
+      .bubble:nth-child(even) { transform: rotate(1.2deg); }
+      .bubble:nth-child(odd) { transform: rotate(-1.2deg); }
+      .tulip-wish { margin: 20px 0 0; font-size: clamp(1rem, 4.4vw, 1.12rem); font-weight: 700; line-height: 1.65; color: var(--plum); max-width: 38ch; }
+
+      .letter-paper {
+        margin-top: 18px; width: min(500px, 100%); text-align: left;
+        background:
+          repeating-linear-gradient(180deg, transparent 0 31px, rgba(240,98,146,.22) 31px 32px),
+          linear-gradient(180deg, #fffdf4, #fff6e3);
+        border: 2px solid rgba(240,98,146,.35); border-radius: 20px;
+        padding: clamp(22px, 6vw, 34px) clamp(20px, 6vw, 36px);
+        box-shadow: 0 18px 36px rgba(109,33,64,.16);
+        transform: rotate(-.6deg);
+      }
+      .letter-paper p { margin: 0 0 14px; font-size: clamp(1rem, 4.3vw, 1.1rem); font-weight: 600; line-height: 2; color: #6b3a2a; }
+      .letter-paper p:last-of-type { margin-bottom: 6px; }
+      .letter-sign { margin-top: 10px; text-align: right; font-family: "Great Vibes", cursive; font-size: clamp(1.7rem, 7.4vw, 2.3rem); line-height: 1.3; color: var(--pink-deep); }
+      .letter-cat { width: clamp(96px, 28vw, 132px); margin-top: 16px; filter: drop-shadow(0 10px 16px rgba(214,51,108,.2)); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; animation: none !important; }
+        .screen.active { animation: none; }
+        .gift-btn svg, .bouquet, .gate-title .title-heart { animation: none; }
+        .pin-row.shake { animation: none; }
+      }
+      @media print {
+        body { background: #fff; padding: 0; }
+        #hearts, .nav-row, #gateScreen, #giftsScreen, #tulipsScreen, #letterScreen { display: none !important; }
+        #invitationScreen { display: flex !important; }
+        .reveal { opacity: 1; transform: none; animation: none; }
+        .card { box-shadow: none; min-height: 96vh; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="hearts" aria-hidden="true"></canvas>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff8fab" /><stop offset="1" stop-color="#d6336c" />
+        </linearGradient>
+        <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#ffe0ec" />
+        </linearGradient>
+        <linearGradient id="giftBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c4e7f7" /><stop offset="1" stop-color="#8ec9e8" />
+        </linearGradient>
+        <linearGradient id="ribbonPink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb3cd" /><stop offset="1" stop-color="#f06292" />
+        </linearGradient>
+        <symbol id="heartShape" viewBox="0 0 100 92">
+          <path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 17 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" />
+        </symbol>
+        <symbol id="bowShape" viewBox="0 0 160 110">
+          <path d="M78 48 C50 12 12 6 8 30 C4 56 44 66 78 56 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+          <path d="M82 48 C110 12 148 6 152 30 C156 56 116 66 82 56 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+          <path d="M74 58 L58 104 L78 94 L88 106 L86 58 Z" fill="#ffb3cd" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+          <ellipse cx="80" cy="52" rx="13" ry="12" fill="#ff8fab" stroke="#d6336c" stroke-width="3" />
+          <circle cx="80" cy="52" r="4.5" fill="#fff0f6" />
+        </symbol>
+        <symbol id="giftShape" viewBox="0 0 160 168">
+          <path d="M80 44 C58 12 22 8 20 28 C18 48 52 54 78 50 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M80 44 C102 12 138 8 140 28 C142 48 108 54 82 50 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3.5" stroke-linejoin="round" />
+          <ellipse cx="80" cy="48" rx="12" ry="10" fill="#ff8fab" stroke="#d6336c" stroke-width="3.5" />
+          <rect x="14" y="58" width="132" height="30" rx="9" fill="url(#giftBlue)" stroke="#5ea8cf" stroke-width="3.5" />
+          <rect x="24" y="88" width="112" height="70" rx="9" fill="url(#giftBlue)" stroke="#5ea8cf" stroke-width="3.5" />
+          <rect x="68" y="58" width="24" height="100" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3" />
+          <circle cx="44" cy="73" r="4" fill="#ffffff" opacity=".75" />
+          <circle cx="118" cy="73" r="4" fill="#ffffff" opacity=".75" />
+          <circle cx="46" cy="122" r="4" fill="#ffffff" opacity=".6" />
+          <circle cx="116" cy="122" r="4" fill="#ffffff" opacity=".6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="card">
+      <!-- 1) Secret code -->
+      <section class="screen active" id="gateScreen" aria-label="Secret code">
+        <svg class="bow-corner bow-tr" aria-hidden="true"><use href="#bowShape" /></svg>
+        <svg class="bow-corner bow-bl" aria-hidden="true"><use href="#bowShape" /></svg>
+        <div class="mini-hearts mh1" aria-hidden="true">♥ ♥</div>
+        <div class="mini-hearts mh2" aria-hidden="true">♥ ♥ ♥</div>
+        <div class="inner">
+          <div class="heart-frames" aria-hidden="true">
+            <div class="heart-frame">
+              <svg viewBox="0 0 100 96">
+                <path d="M50 90 C18 64 3 46 3 28 C3 12 15 3 28 3 C39 3 47 9 50 17 C53 9 61 3 72 3 C85 3 97 12 97 28 C97 46 82 64 50 90 Z" fill="url(#frameGrad)" stroke="#f06292" stroke-width="2.4" />
+                <path d="M50 84 C23 61 9 45 9 29 C9 16 18 9 28 9 C38 9 46 15 50 23 C54 15 62 9 72 9 C82 9 91 16 91 29 C91 45 77 61 50 84 Z" fill="none" stroke="#ffb3cd" stroke-width="1.8" stroke-dasharray="3.5 3" />
+              </svg>
+              <div class="heart-name"><small>Engagement</small>Muhammad<br />Umar</div>
+            </div>
+            <div class="heart-frame">
+              <svg viewBox="0 0 100 96">
+                <path d="M50 90 C18 64 3 46 3 28 C3 12 15 3 28 3 C39 3 47 9 50 17 C53 9 61 3 72 3 C85 3 97 12 97 28 C97 46 82 64 50 90 Z" fill="url(#frameGrad)" stroke="#f06292" stroke-width="2.4" />
+                <path d="M50 84 C23 61 9 45 9 29 C9 16 18 9 28 9 C38 9 46 15 50 23 C54 15 62 9 72 9 C82 9 91 16 91 29 C91 45 77 61 50 84 Z" fill="none" stroke="#ffb3cd" stroke-width="1.8" stroke-dasharray="3.5 3" />
+              </svg>
+              <div class="heart-name"><small>With</small>Jaweria</div>
+            </div>
+          </div>
+
+          <h1 class="gate-title">Enter our secret code
+            <svg class="title-heart" aria-hidden="true"><use href="#heartShape" fill="url(#heartGrad)" /></svg>
+          </h1>
+          <p class="gate-sub">Assalamualaikum! Aap ke liye ek khaas dawat hai. Invitation kholne ke liye secret code likhein.</p>
+
+          <div class="pin-row" id="pinRow" aria-label="Secret code ke 4 number">
+            <div class="pin-box"><svg aria-hidden="true"><use href="#heartShape" class="heart-outline" /></svg></div>
+            <div class="pin-box"><svg aria-hidden="true"><use href="#heartShape" class="heart-outline" /></svg></div>
+            <div class="pin-box"><svg aria-hidden="true"><use href="#heartShape" class="heart-outline" /></svg></div>
+            <div class="pin-box"><svg aria-hidden="true"><use href="#heartShape" class="heart-outline" /></svg></div>
+          </div>
+
+          <div class="gate-error" id="gateError" role="alert">Code ghalat hai, dobara likhein.</div>
+
+          <div class="keypad" id="keypad">
+            <button class="key" type="button" data-digit="1" aria-label="1">1</button>
+            <button class="key" type="button" data-digit="2" aria-label="2">2</button>
+            <button class="key" type="button" data-digit="3" aria-label="3">3</button>
+            <button class="key" type="button" data-digit="4" aria-label="4">4</button>
+            <button class="key" type="button" data-digit="5" aria-label="5">5</button>
+            <button class="key" type="button" data-digit="6" aria-label="6">6</button>
+            <button class="key" type="button" data-digit="7" aria-label="7">7</button>
+            <button class="key" type="button" data-digit="8" aria-label="8">8</button>
+            <button class="key" type="button" data-digit="9" aria-label="9">9</button>
+            <button class="key" type="button" id="keyDelete" aria-label="Delete, aakhri number mitayein">
+              <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M11 3h16a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H11L2 12Z" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" /><path d="M15 8.5 23 15.5M23 8.5 15 15.5" stroke="#d6336c" stroke-width="2.4" stroke-linecap="round" /></svg>
+            </button>
+            <button class="key" type="button" data-digit="0" aria-label="0">0</button>
+            <button class="key key-heart" type="button" id="keyOpen" aria-label="Dil wala button, invitation kholain">
+              <svg aria-hidden="true"><use href="#heartShape" fill="#ffffff" /></svg>
+            </button>
+          </div>
+
+          <p class="gate-hint">Code wohi hai jo aap ko invitation ke saath bheja gaya tha.</p>
+        </div>
+      </section>
+
+      <!-- 2) Unlocked: gift boxes -->
+      <section class="screen" id="giftsScreen" aria-label="Surprises">
+        <svg class="bow-corner bow-tr" aria-hidden="true"><use href="#bowShape" /></svg>
+        <svg class="bow-corner bow-bl" aria-hidden="true"><use href="#bowShape" /></svg>
+        <div class="mini-hearts mh1" aria-hidden="true">♥ ♥ ♥</div>
+        <div class="inner">
+          <h2 class="unlocked-title reveal d1">You unlocked it</h2>
+          <p class="unlocked-sub reveal d2">Your surprises are waiting for you</p>
+
+          <div class="gifts reveal d3">
+            <button class="gift-btn" type="button" data-open="invitationScreen" aria-label="Pehla gift kholain: Invitation">
+              <svg aria-hidden="true"><use href="#giftShape" /></svg>
+              <span class="gift-label">Invitation</span>
+            </button>
+            <button class="gift-btn" type="button" data-open="tulipsScreen" aria-label="Doosra gift kholain: Flowers">
+              <svg aria-hidden="true"><use href="#giftShape" /></svg>
+              <span class="gift-label">Flowers</span>
+            </button>
+            <button class="gift-btn" type="button" data-open="letterScreen" aria-label="Teesra gift kholain: Letter">
+              <svg aria-hidden="true"><use href="#giftShape" /></svg>
+              <span class="gift-label">Letter</span>
+            </button>
+          </div>
+
+          <p class="gifts-hint reveal d4">Har gift par tap karein — pehle gift mein aap ki dawat hai, doosre mein phool, teesre mein dil se ek khat.</p>
+        </div>
+      </section>
+
+      <!-- 3) Invitation -->
+      <section class="screen" id="invitationScreen" aria-label="Engagement invitation">
+        <div class="mini-hearts mh2" aria-hidden="true">♥ ♥</div>
+        <div class="inner">
+          <div class="bismillah reveal d1" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="salaam reveal d1">Assalamualaikum Warahmatullah</div>
+
+          <div class="you-invited reveal d2">You Are Invited</div>
+          <div class="to-the reveal d2">to the</div>
+          <div class="event reveal d2">Engagement Ceremony</div>
+          <div class="event-urdu reveal d2" lang="ur" dir="rtl">منگنی کی تقریب</div>
+
+          <div class="names reveal d3">
+            <div class="name">Muhammad Umar</div>
+            <div class="with">with</div>
+            <div class="name">Jaweria</div>
+          </div>
+
+          <svg class="rings reveal d3" viewBox="0 0 160 110" aria-hidden="true">
+            <circle cx="58" cy="66" r="36" fill="none" stroke="#e8b64c" stroke-width="9" />
+            <circle cx="102" cy="66" r="36" fill="none" stroke="#f2cd7e" stroke-width="9" />
+            <path d="M58 8 L74 26 L58 44 L42 26 Z" fill="#cfeefb" stroke="#7fc4e8" stroke-width="3" stroke-linejoin="round" />
+            <path d="M42 26 H74 M58 8 L50 26 L58 44 L66 26" fill="none" stroke="#7fc4e8" stroke-width="2" />
+            <path d="M118 14 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#ffb3cd" />
+            <path d="M30 20 l2.4 6.4 6.4 2.4 -6.4 2.4 L30 38 l-2.4 -6.8 -6.4 -2.4 6.4 -2.4 Z" fill="#ffb3cd" />
+          </svg>
+
+          <div class="when-urdu reveal d4" lang="ur" dir="rtl">منگل، ۹ مارچ ۲۰۲۷ — دوپہر ۱ بجے، ان شاء اللہ</div>
+          <div class="when reveal d4">Tuesday, 9 March 2027</div>
+
+          <div class="details reveal d4">
+            <div class="detail"><span class="d-label">Waqt</span><span>Dupahar 1:00 baje</span></div>
+            <div class="detail"><span class="d-label">Jagah</span><span>Ghar, Sultanpur</span></div>
+          </div>
+
+          <p class="welcome reveal d5">Aap ki tashreef awari hamari khushi ko dugna kar degi. Aap sab ko dil se dawat hai — zaroor aaiye ga!</p>
+
+          <div class="hosts reveal d5">
+            <div class="hosts-label">From his father &amp; mother</div>
+            <div class="hosts-names">Muneer Ahmad &amp; Zarrena Khatoon</div>
+          </div>
+
+          <div class="nav-row reveal d6">
+            <button class="nav-btn" type="button" data-open="giftsScreen">← Gifts</button>
+            <button class="nav-btn primary" type="button" data-open="tulipsScreen">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) Tulips -->
+      <section class="screen" id="tulipsScreen" aria-label="Tulips wish">
+                <div class="inner">
+          <h2 class="page-title reveal d1">Tulips For You</h2>
+
+          <div class="tulip-wrap reveal d2">
+            <svg class="bouquet" viewBox="0 0 300 360" role="img" aria-label="Gulabi tulips ka guldasta">
+              <path d="M150 300 C100 260 60 250 34 268 C58 306 112 322 150 312 Z" fill="#7fb069" />
+              <path d="M150 300 C200 260 240 250 266 268 C242 306 188 322 150 312 Z" fill="#6a9a58" />
+              <path d="M150 296 C128 240 96 214 64 210 C76 258 116 292 150 296 Z" fill="#8fbc7a" />
+              <path d="M150 296 C172 240 204 214 236 210 C224 258 184 292 150 296 Z" fill="#7fb069" />
+              <g stroke="#5d8a4c" stroke-width="6" stroke-linecap="round" fill="none">
+                <path d="M150 306 C146 250 140 200 128 156" />
+                <path d="M150 306 C152 246 156 196 168 150" />
+                <path d="M150 306 C150 240 150 186 150 132" />
+                <path d="M150 306 C134 256 112 216 88 184" />
+                <path d="M150 306 C166 256 188 216 212 184" />
+                <path d="M150 306 C124 268 96 240 62 222" />
+                <path d="M150 306 C176 268 204 240 238 222" />
+              </g>
+              <g stroke-linejoin="round">
+                <g transform="translate(62 196)">
+                  <path d="M-22 -34 C-24 -8 -14 12 0 14 C14 12 24 -8 22 -34 L10 -20 L0 -38 L-10 -20 Z" fill="#f78fb3" stroke="#d6336c" stroke-width="3" />
+                  <path d="M0 -36 C-4 -18 -4 0 0 13 C4 0 4 -18 0 -36Z" fill="#ffb3cd" />
+                </g>
+                <g transform="translate(238 196)">
+                  <path d="M-22 -34 C-24 -8 -14 12 0 14 C14 12 24 -8 22 -34 L10 -20 L0 -38 L-10 -20 Z" fill="#f78fb3" stroke="#d6336c" stroke-width="3" />
+                  <path d="M0 -36 C-4 -18 -4 0 0 13 C4 0 4 -18 0 -36Z" fill="#ffb3cd" />
+                </g>
+                <g transform="translate(88 158)">
+                  <path d="M-24 -38 C-26 -9 -15 13 0 15 C15 13 26 -9 24 -38 L11 -22 L0 -42 L-11 -22 Z" fill="#f06292" stroke="#c2185b" stroke-width="3" />
+                  <path d="M0 -40 C-4 -20 -4 1 0 14 C4 1 4 -20 0 -40Z" fill="#ff8fab" />
+                </g>
+                <g transform="translate(212 158)">
+                  <path d="M-24 -38 C-26 -9 -15 13 0 15 C15 13 26 -9 24 -38 L11 -22 L0 -42 L-11 -22 Z" fill="#f06292" stroke="#c2185b" stroke-width="3" />
+                  <path d="M0 -40 C-4 -20 -4 1 0 14 C4 1 4 -20 0 -40Z" fill="#ff8fab" />
+                </g>
+                <g transform="translate(126 128)">
+                  <path d="M-25 -40 C-27 -10 -16 14 0 16 C16 14 27 -10 25 -40 L12 -23 L0 -45 L-12 -23 Z" fill="#ff8fab" stroke="#d6336c" stroke-width="3" />
+                  <path d="M0 -43 C-5 -21 -5 2 0 15 C5 2 5 -21 0 -43Z" fill="#ffc2d4" />
+                </g>
+                <g transform="translate(172 122)">
+                  <path d="M-25 -40 C-27 -10 -16 14 0 16 C16 14 27 -10 25 -40 L12 -23 L0 -45 L-12 -23 Z" fill="#ff8fab" stroke="#d6336c" stroke-width="3" />
+                  <path d="M0 -43 C-5 -21 -5 2 0 15 C5 2 5 -21 0 -43Z" fill="#ffc2d4" />
+                </g>
+                <g transform="translate(150 100)">
+                  <path d="M-27 -44 C-29 -11 -17 15 0 17 C17 15 29 -11 27 -44 L13 -25 L0 -49 L-13 -25 Z" fill="#e75480" stroke="#a61e4d" stroke-width="3" />
+                  <path d="M0 -47 C-5 -23 -5 2 0 16 C5 2 5 -23 0 -47Z" fill="#ff8fab" />
+                </g>
+              </g>
+              <path d="M84 268 L216 268 L172 352 L128 352 Z" fill="#fff3e0" stroke="#e8c39a" stroke-width="3" stroke-linejoin="round" />
+              <path d="M84 268 L150 312 L216 268 L200 268 L150 296 L100 268 Z" fill="#ffe3c2" />
+              <path d="M128 352 L150 312 L172 352" fill="none" stroke="#e8c39a" stroke-width="3" />
+              <g transform="translate(150 318)">
+                <path d="M-4 -4 C-30 -26 -52 -18 -48 -2 C-44 14 -18 12 -4 4 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+                <path d="M4 -4 C30 -26 52 -18 48 -2 C44 14 18 12 4 4 Z" fill="url(#ribbonPink)" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+                <path d="M-6 6 L-16 34 L-2 26 L8 36 L6 6 Z" fill="#ffb3cd" stroke="#d6336c" stroke-width="3" stroke-linejoin="round" />
+                <ellipse cx="0" cy="0" rx="9" ry="8" fill="#ff8fab" stroke="#d6336c" stroke-width="3" />
+              </g>
+              <g fill="#f9a8c9">
+                <path d="M36 96 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" />
+                <path d="M264 84 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" />
+                <path d="M96 40 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4 Z" />
+                <path d="M216 34 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4 Z" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="bubbles reveal d3">
+            <div class="bubble">Engagement mubarak ho!</div>
+            <div class="bubble">Allah aap dono ko hamesha khush rakhe</div>
+            <div class="bubble">Har din mohabbat barhti rahe</div>
+            <div class="bubble">Zindagi phoolon ki tarah mehke</div>
+          </div>
+
+          <p class="tulip-wish reveal d4">Muhammad Umar aur Jaweria ke liye dil se dua hai — Allah aap dono ki zindagi mein hamesha khushiyan, sukoon aur mohabbat bhare. Ameen.</p>
+
+          <div class="nav-row reveal d5">
+            <button class="nav-btn" type="button" data-open="giftsScreen">← Gifts</button>
+            <button class="nav-btn primary" type="button" data-open="letterScreen">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) Letter -->
+      <section class="screen" id="letterScreen" aria-label="Letter from the heart">
+                <div class="inner">
+          <h2 class="page-title reveal d1">A Letter From The Heart</h2>
+
+          <div class="letter-paper reveal d2">
+            <p>Pyare Muhammad Umar aur Jaweria,</p>
+            <p>Aaj ka din hamari family ke liye bohat khaas hai. Aap dono ki engagement par dil se mubarakbad! Allah Ta'ala aap dono ke rishte mein mohabbat, sukoon aur barkat ata farmaye.</p>
+            <p>Dua hai ke aane wali zindagi aap dono ke liye khushiyon se bhari ho, har mushkil aasan ho, aur aap hamesha ek doosre ka saath aur sahara banein.</p>
+            <p>Hum sab ko is khushi ke mauqe par aap ke saath shamil hone ki bohat khushi hai. Allah aap dono ko hamesha salamat aur khush rakhe. Ameen.</p>
+            <div class="letter-sign">With lots of duas ♥<br />Muneer Ahmad &amp; Zarrena Khatoon</div>
+          </div>
+
+          <svg class="letter-cat reveal d3" viewBox="0 0 160 130" aria-hidden="true">
+            <path d="M34 44 L26 14 L58 30 Z" fill="#f4a259" stroke="#c97b3d" stroke-width="3" stroke-linejoin="round" />
+            <path d="M126 44 L134 14 L102 30 Z" fill="#f4a259" stroke="#c97b3d" stroke-width="3" stroke-linejoin="round" />
+            <path d="M38 40 L34 24 L52 32 Z" fill="#ffc2d4" />
+            <path d="M122 40 L126 24 L108 32 Z" fill="#ffc2d4" />
+            <ellipse cx="80" cy="66" rx="52" ry="44" fill="#fff6ec" stroke="#c97b3d" stroke-width="3" />
+            <path d="M28 58 C40 40 58 32 72 36 C58 44 46 54 40 68 C34 66 30 62 28 58Z" fill="#f4a259" />
+            <path d="M132 58 C120 40 102 32 88 36 C102 44 114 54 120 68 C126 66 130 62 132 58Z" fill="#f4a259" />
+            <path d="M48 62 q7 -7 14 0" fill="none" stroke="#6b3a2a" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M98 62 q7 -7 14 0" fill="none" stroke="#6b3a2a" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M76 74 q4 4 8 0" fill="none" stroke="#d6336c" stroke-width="3" stroke-linecap="round" />
+            <circle cx="44" cy="78" r="7" fill="#ffb3cd" opacity=".8" />
+            <circle cx="116" cy="78" r="7" fill="#ffb3cd" opacity=".8" />
+            <path d="M80 122 C58 104 46 92 46 80 C46 70 54 64 62 64 C71 64 78 69 80 75 C82 69 89 64 98 64 C106 64 114 70 114 80 C114 92 102 104 80 122Z" fill="url(#heartGrad)" stroke="#a61e4d" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+
+          <div class="nav-row reveal d4">
+            <button class="nav-btn" type="button" data-open="giftsScreen">← Gifts</button>
+            <button class="nav-btn primary" type="button" data-open="invitationScreen">Invitation dobara dekhein</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var SECRET = "2822";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var entered = "";
+        var unlocked = false;
+
+        var pinRow = document.getElementById("pinRow");
+        var pinBoxes = Array.prototype.slice.call(pinRow.querySelectorAll(".pin-box"));
+        var gateError = document.getElementById("gateError");
+
+        function showScreen(id) {
+          document.querySelectorAll(".screen").forEach(function (s) {
+            s.classList.toggle("active", s.id === id);
+          });
+          window.scrollTo(0, 0);
+        }
+
+        function renderPins() {
+          pinBoxes.forEach(function (box, i) {
+            box.classList.toggle("filled", i < entered.length);
+            box.classList.toggle("next", i === entered.length && entered.length < 4);
+          });
+        }
+        renderPins();
+
+        function tryOpen() {
+          if (unlocked) return;
+          if (entered.length < 4) {
+            gateError.textContent = "Pehle poora 4 number ka code likhein.";
+            gateError.classList.add("show");
+            return;
+          }
+          if (entered === SECRET) {
+            unlocked = true;
+            gateError.classList.remove("show");
+            burstAtCenter();
+            setTimeout(function () {
+              showScreen("giftsScreen");
+              burstAtCenter();
+            }, reduced ? 60 : 420);
+          } else {
+            gateError.textContent = "Code ghalat hai, dobara likhein.";
+            gateError.classList.add("show");
+            pinRow.classList.remove("shake");
+            void pinRow.offsetWidth;
+            pinRow.classList.add("shake");
+            entered = "";
+            renderPins();
+          }
+        }
+
+        function pressDigit(d) {
+          if (unlocked || entered.length >= 4) return;
+          entered += d;
+          gateError.classList.remove("show");
+          renderPins();
+          if (entered.length === 4) setTimeout(tryOpen, 380);
+        }
+
+        document.querySelectorAll("[data-digit]").forEach(function (btn) {
+          btn.addEventListener("click", function () { pressDigit(btn.getAttribute("data-digit")); });
+        });
+        document.getElementById("keyDelete").addEventListener("click", function () {
+          if (unlocked) return;
+          entered = entered.slice(0, -1);
+          gateError.classList.remove("show");
+          renderPins();
+        });
+        document.getElementById("keyOpen").addEventListener("click", tryOpen);
+
+        document.addEventListener("keydown", function (e) {
+          if (unlocked) return;
+          if (/^[0-9]$/.test(e.key)) pressDigit(e.key);
+          else if (e.key === "Backspace") { entered = entered.slice(0, -1); renderPins(); }
+          else if (e.key === "Enter") tryOpen();
+        });
+
+        document.querySelectorAll("[data-open]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showScreen(btn.getAttribute("data-open"));
+            burstAtCenter();
+          });
+        });
+
+        var canvas = document.getElementById("hearts");
+        var ctx = canvas.getContext("2d");
+        var W, H, parts = [], raf = null;
+        var COLORS = ["#f06292", "#ff8fab", "#ffb3cd", "#d6336c", "#ffc2d4"];
+
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        function makeParticle(burst, x, y) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = burst ? 2 + Math.random() * 5.5 : 0;
+          return {
+            x: burst ? x : Math.random() * W,
+            y: burst ? y : -24 - Math.random() * H * 0.4,
+            s: 5 + Math.random() * 9,
+            vx: burst ? Math.cos(angle) * speed : (Math.random() - 0.5) * 0.5,
+            vy: burst ? Math.sin(angle) * speed - 2.2 : 0.5 + Math.random() * 1,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.01 + Math.random() * 0.02,
+            rot: (Math.random() - 0.5) * 0.7,
+            alpha: 0.4 + Math.random() * 0.5,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            burst: !!burst,
+            life: 1
+          };
+        }
+
+        function drawHeart(p) {
+          var s = p.s;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot + Math.sin(p.sway) * 0.18);
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.85);
+          ctx.bezierCurveTo(-s * 1.15, s * 0.1, -s * 0.75, -s * 0.85, 0, -s * 0.3);
+          ctx.bezierCurveTo(s * 0.75, -s * 0.85, s * 1.15, s * 0.1, 0, s * 0.85);
+          ctx.closePath();
+          ctx.globalAlpha = p.alpha * (p.burst ? Math.max(p.life, 0) : 1);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          for (var i = parts.length - 1; i >= 0; i--) {
+            var p = parts[i];
+            p.sway += p.swaySpeed;
+            if (p.burst) {
+              p.vy += 0.09;
+              p.vx *= 0.985;
+              p.life -= 0.008;
+              if (p.life <= 0) { parts.splice(i, 1); continue; }
+            }
+            p.x += p.vx + Math.sin(p.sway) * 0.45;
+            p.y += p.vy;
+            if (!p.burst && p.y > H + 28) { parts[i] = makeParticle(false); continue; }
+            drawHeart(p);
+          }
+          raf = requestAnimationFrame(draw);
+        }
+
+        function burstAtCenter() {
+          if (reduced) return;
+          var cx = window.innerWidth / 2;
+          var cy = window.innerHeight * 0.4;
+          for (var i = 0; i < 70; i++) parts.push(makeParticle(true, cx, cy));
+          if (!raf) draw();
+        }
+
+        if (!reduced) {
+          for (var i = 0; i < 30; i++) {
+            var p = makeParticle(false);
+            p.y = Math.random() * window.innerHeight;
+            parts.push(p);
+          }
+          draw();
+        }
+      })();
+    </script>
+  </body>
+</html>
